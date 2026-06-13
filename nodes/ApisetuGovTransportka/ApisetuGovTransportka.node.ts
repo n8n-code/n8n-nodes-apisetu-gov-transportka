@@ -2,32 +2,32 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 import { apIsDescription } from './resources/ap-is';
 
 export class ApisetuGovTransportka implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Apisetu Gov Transportka',
-		name: 'N8nDevApisetuGovTransportka',
-		icon: { light: 'file:./apisetu-gov-transportka.svg', dark: 'file:./apisetu-gov-transportka.dark.svg' },
-		group: ['input'],
-		version: 1,
-		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
-		description: 'Karnataka Transport Department issues DL & RC, pullable by citizens into DigiLocker.',
-		defaults: { name: 'Apisetu Gov Transportka' },
-		usableAsTool: true,
-		inputs: [NodeConnectionTypes.Main],
-		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{
-				name: 'N8nDevApisetuGovTransportkaApi',
-				required: true,
-			},
-		],
-		requestDefaults: {
-			baseURL: '={{\$credentials.url}}',
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
-		properties: [
+        description: INodeTypeDescription = {
+                displayName: 'Apisetu Gov Transportka',
+                name: 'N8nDevApisetuGovTransportka',
+                icon: { light: 'file:./apisetu-gov-transportka.svg', dark: 'file:./apisetu-gov-transportka.dark.svg' },
+                group: ['input'],
+                version: 1,
+                subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
+                description: 'Karnataka Transport Department issues DL & RC, pullable by citizens into DigiLocker.',
+                defaults: { name: 'Apisetu Gov Transportka' },
+                usableAsTool: true,
+                inputs: [NodeConnectionTypes.Main],
+                outputs: [NodeConnectionTypes.Main],
+                credentials: [
+                        {
+                                name: 'N8nDevApisetuGovTransportkaApi',
+                                required: true,
+                        },
+                ],
+                requestDefaults: {
+                        baseURL: '={{\$credentials.url}}',
+                        headers: {
+                                Accept: 'application/json',
+                                'Content-Type': 'application/json',
+                        },
+                },
+                properties: [
 		{
 			"displayName": "Resource",
 			"name": "resource",
@@ -43,6 +43,6 @@ export class ApisetuGovTransportka implements INodeType {
 			"default": ""
 		},
 		...apIsDescription
-		],
-	};
+                ],
+        };
 }
